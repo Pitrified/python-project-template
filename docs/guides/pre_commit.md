@@ -38,10 +38,12 @@ It runs as the `tool-pins` hook whenever `.pre-commit-config.yaml`, `uv.lock` or
 and by hand from the repository root:
 
 ```bash
-python3 scripts/check_tool_pins.py
+uv run --no-project python scripts/check_tool_pins.py
 ```
 
 It needs only the standard library, so it runs before `uv sync`.
+It does need Python 3.11+ for `tomllib`, which a system `python3` may not be (Ubuntu 22.04 ships 3.10):
+`uv run --no-project` runs it on the interpreter `.python-version` names, without syncing the project.
 A hooked tool is checked only if it is listed in the script's `HOOK_PACKAGES` and present in `uv.lock`.
 
 ### Moving a tool to a new version
@@ -52,7 +54,7 @@ One commit, both files:
 2. Set the exact pin in `pyproject.toml` and the `rev` in `.pre-commit-config.yaml`.
 3. `uv lock`, then `uv sync --all-extras --all-groups`.
 4. `uv run pre-commit run --all-files`, and commit whatever a new ruff reformats as part of the same change.
-5. `python3 scripts/check_tool_pins.py` passes.
+5. `uv run --no-project python scripts/check_tool_pins.py` passes.
 
 A new ruff often brings new rules under `select = ["ALL"]`. Read what fails before adding ignores.
 
