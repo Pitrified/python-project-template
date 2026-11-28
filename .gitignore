@@ -5,8 +5,8 @@ credential.py
 secrets/
 
 # data
-cache/
-data/
+/cache/
+/data/
 *.csv
 *.json
 
