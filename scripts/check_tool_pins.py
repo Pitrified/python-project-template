@@ -6,9 +6,11 @@ disagree about the same file. See docs/guides/pre_commit.md, "Tool versions".
 
 Run from the repository root:
 
-    python3 scripts/check_tool_pins.py
+    uv run --no-project python scripts/check_tool_pins.py
 
-Standard library only, so it runs before `uv sync` and in any environment.
+Standard library only, so it runs before `uv sync`. It needs Python 3.11+ for tomllib,
+which a system python3 may not be; `uv run --no-project` runs it on the interpreter
+.python-version names, without syncing the project.
 """
 
 from pathlib import Path
